@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing Context on Prominent Floating Action Buttons
+**Learning:** Prominent floating action buttons (like center bottom-nav icons) are often designed without visible text labels to maintain a clean aesthetic, but this severely degrades the experience for screen reader users by removing context completely.
+**Action:** Always add `aria-label` (and often a standard tooltip via `title`) alongside appropriate focus indicators (`focus-visible`) for any interactive element that lacks visible text. Inner decorative icons should receive `aria-hidden="true"`.

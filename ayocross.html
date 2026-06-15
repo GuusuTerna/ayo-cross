@@ -12,144 +12,8 @@
 <script>
 tailwind.config={darkMode:'class',theme:{extend:{colors:{'primary':'#8c4a00','primary-container':'#fd8b00','primary-fixed':'#fd8b00','primary-fixed-dim':'#ea8000','primary-dim':'#7b4000','on-primary':'#fff0e7','on-primary-container':'#442100','on-primary-fixed':'#180800','on-primary-fixed-variant':'#512800','secondary':'#8930b0','secondary-container':'#f0c1ff','secondary-fixed':'#f0c1ff','secondary-fixed-dim':'#eaaeff','secondary-dim':'#7c20a3','on-secondary':'#ffedff','on-secondary-container':'#72129a','on-secondary-fixed':'#580079','on-secondary-fixed-variant':'#7d21a4','tertiary':'#006859','tertiary-container':'#6bfde0','tertiary-fixed':'#6bfde0','tertiary-fixed-dim':'#5aeed2','tertiary-dim':'#005a4d','on-tertiary':'#c2ffef','on-tertiary-container':'#005f51','on-tertiary-fixed':'#004a3f','on-tertiary-fixed-variant':'#006a5a','background':'#f7f6f5','surface':'#f7f6f5','surface-bright':'#f7f6f5','surface-dim':'#d4d4d4','surface-variant':'#dcdddc','surface-tint':'#8c4a00','surface-container-lowest':'#ffffff','surface-container-low':'#f1f1f0','surface-container':'#e8e8e7','surface-container-high':'#e2e2e1','surface-container-highest':'#dcdddc','on-surface':'#2e2f2f','on-surface-variant':'#5b5c5b','on-background':'#2e2f2f','outline':'#767776','outline-variant':'#adadac','error':'#b02500','error-container':'#f95630','error-dim':'#b92902','on-error':'#ffefec','on-error-container':'#520c00','inverse-surface':'#0d0e0e','inverse-on-surface':'#9d9d9c','inverse-primary':'#fd8b00'},borderRadius:{'DEFAULT':'1rem','lg':'2rem','xl':'3rem','full':'9999px'},fontFamily:{'headline':['Plus Jakarta Sans','sans-serif'],'body':['Be Vietnam Pro','sans-serif'],'label':['Plus Jakarta Sans','sans-serif']}}}}
 </script>
-<style>
-*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-body{min-height:max(844px,100dvh);overscroll-behavior:none;font-family:'Be Vietnam Pro',sans-serif;transition:background 0.4s ease}
-.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none}
-.screen{display:none;min-height:100dvh}
-.screen.active{display:block}
-.letter-tile{box-shadow:0 4px 0 0 var(--tile-shadow,#ea8000);transition:transform 0.08s,box-shadow 0.08s;cursor:pointer;user-select:none}
-.letter-tile:active{transform:translateY(3px);box-shadow:0 1px 0 0 var(--tile-shadow,#ea8000)}
-.letter-tile.selected{background-color:var(--accent,#fd8b00)!important;color:white!important}
-.ans-slot{transition:all 0.15s ease;display:inline-flex;align-items:center;justify-content:center}
-.ans-slot.filled{background:white;border-color:var(--accent,#fd8b00)}
-.ans-slot.correct{background:#e8f5e9;border-color:#43a047;animation:pop 0.2s ease}
-.tog{width:52px;height:30px;border-radius:9999px;background:#e8e8e7;position:relative;cursor:pointer;transition:background 0.2s;border:none;padding:0;flex-shrink:0}
-.tog.on{background:var(--accent,#fd8b00)}
-.tog::after{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:white;top:4px;left:4px;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
-.tog.on::after{left:26px}
-.timer-fill{transition:width 1s linear}
-#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:9999;background:#2e2f2f;color:white;padding:10px 20px;border-radius:9999px;font-family:'Plus Jakarta Sans';font-size:14px;font-weight:600;opacity:0;transition:opacity 0.25s;pointer-events:none;white-space:nowrap;max-width:85vw;text-align:center}
-#toast.show{opacity:1}
-.confetti-p{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9998}
-.nav-active{color:var(--accent,#fd8b00)!important}
-.nav-active .nav-icon{font-variation-settings:'FILL' 1!important}
-.nav-active .nav-lbl{color:var(--accent,#fd8b00)!important}
-.no-scrollbar::-webkit-scrollbar{display:none}
-.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes confetti-fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(720deg)}}
-@keyframes snowfall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
-@keyframes leaf-fall{0%{transform:translateY(-20px) rotate(0deg) translateX(0);opacity:0.9}50%{transform:translateY(50vh) rotate(180deg) translateX(30px);opacity:0.7}100%{transform:translateY(110vh) rotate(360deg) translateX(-20px);opacity:0}}
-@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
-@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
-@keyframes desert-shimmer{0%,100%{opacity:0.3}50%{opacity:0.7}}
-.fade-up{animation:fadeUp 0.35s ease forwards}
-.ob-slide{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;min-height:60vh}
-.ob-slide.active{display:flex}
 
-/* ── THEME: DARK NIGHT ── */
-html[data-theme="dark"]{--accent:#a78bfa;--tile-shadow:#7c3aed;--bg-primary:#0f0f1a;--bg-card:#1a1a2e;--text-primary:#e2e8f0;--text-muted:#94a3b8}
-html[data-theme="dark"] body{background:#0f0f1a!important;color:#e2e8f0!important}
-html[data-theme="dark"] header,html[data-theme="dark"] nav{background:#0f0f1a!important;border-color:#1e1e3a!important}
-html[data-theme="dark"] .bg-background,html[data-theme="dark"] .bg-surface{background-color:#0f0f1a!important}
-html[data-theme="dark"] .bg-surface-container-lowest{background-color:#1a1a2e!important}
-html[data-theme="dark"] .bg-surface-container-low{background-color:#16162a!important}
-html[data-theme="dark"] .bg-surface-container{background-color:#1e1e3a!important}
-html[data-theme="dark"] .bg-surface-container-high{background-color:#252545!important}
-html[data-theme="dark"] .text-on-surface,.html[data-theme="dark"] .text-primary{color:#e2e8f0!important}
-html[data-theme="dark"] .text-on-surface-variant{color:#94a3b8!important}
-html[data-theme="dark"] .text-primary-container{color:#a78bfa!important}
-html[data-theme="dark"] .bg-primary-container{background:#7c3aed!important}
-html[data-theme="dark"] .letter-tile{background:#1a1a2e!important;border-color:#7c3aed!important;color:#e2e8f0!important}
-
-/* ── THEME: OCEAN BLUE ── */
-html[data-theme="ocean"]{--accent:#0ea5e9;--tile-shadow:#0369a1;--bg-primary:#f0f9ff;--bg-card:#e0f2fe}
-html[data-theme="ocean"] body{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 50%,#bae6fd 100%)!important}
-html[data-theme="ocean"] .text-primary{color:#0369a1!important}
-html[data-theme="ocean"] .text-primary-container{color:#0ea5e9!important}
-html[data-theme="ocean"] .bg-primary-container{background:#0ea5e9!important}
-html[data-theme="ocean"] .bg-surface-container-lowest{background:rgba(255,255,255,0.85)!important;backdrop-filter:blur(8px)}
-html[data-theme="ocean"] .bg-surface-container-low{background:rgba(224,242,254,0.8)!important}
-html[data-theme="ocean"] .letter-tile{background:rgba(255,255,255,0.9)!important;border-color:#0ea5e9!important;color:#0369a1!important}
-html[data-theme="ocean"] header{background:rgba(240,249,255,0.9)!important;backdrop-filter:blur(12px)}
-
-/* ── THEME: SUNSET PINK ── */
-html[data-theme="sunset"]{--accent:#f43f5e;--tile-shadow:#be123c;--bg-primary:#fff1f2}
-html[data-theme="sunset"] body{background:linear-gradient(135deg,#fff1f2 0%,#ffe4e6 50%,#fecdd3 100%)!important}
-html[data-theme="sunset"] .text-primary{color:#be123c!important}
-html[data-theme="sunset"] .text-primary-container{color:#f43f5e!important}
-html[data-theme="sunset"] .bg-primary-container{background:#f43f5e!important}
-html[data-theme="sunset"] .bg-surface-container-lowest{background:rgba(255,255,255,0.88)!important}
-html[data-theme="sunset"] .bg-surface-container-low{background:rgba(255,228,230,0.85)!important}
-html[data-theme="sunset"] .letter-tile{background:rgba(255,255,255,0.9)!important;border-color:#f43f5e!important;color:#be123c!important}
-html[data-theme="sunset"] header{background:rgba(255,241,242,0.9)!important;backdrop-filter:blur(12px)}
-
-/* ── THEME: FOREST ── */
-html[data-theme="forest"]{--accent:#16a34a;--tile-shadow:#15803d;--bg-primary:#f0fdf4}
-html[data-theme="forest"] body{background:linear-gradient(160deg,#052e16 0%,#14532d 30%,#166534 60%,#4d7c0f 100%)!important;color:#f0fdf4!important}
-html[data-theme="forest"] header,html[data-theme="forest"] nav{background:rgba(5,46,22,0.92)!important;backdrop-filter:blur(12px)}
-html[data-theme="forest"] .bg-background,html[data-theme="forest"] .bg-surface{background:transparent!important}
-html[data-theme="forest"] .bg-surface-container-lowest{background:rgba(20,83,45,0.75)!important;backdrop-filter:blur(8px);border-color:rgba(22,163,74,0.3)!important}
-html[data-theme="forest"] .bg-surface-container-low{background:rgba(5,46,22,0.7)!important;backdrop-filter:blur(6px)}
-html[data-theme="forest"] .bg-surface-container{background:rgba(20,83,45,0.6)!important}
-html[data-theme="forest"] .text-on-surface{color:#f0fdf4!important}
-html[data-theme="forest"] .text-on-surface-variant{color:#bbf7d0!important}
-html[data-theme="forest"] .text-primary{color:#4ade80!important}
-html[data-theme="forest"] .text-primary-container{color:#86efac!important}
-html[data-theme="forest"] .bg-primary-container{background:#16a34a!important}
-html[data-theme="forest"] .letter-tile{background:rgba(20,83,45,0.8)!important;border-color:#16a34a!important;color:#f0fdf4!important}
-
-/* ── THEME: MIDNIGHT LAGOS ── */
-html[data-theme="midnight"]{--accent:#f59e0b;--tile-shadow:#b45309;--bg-primary:#020617}
-html[data-theme="midnight"] body{background:linear-gradient(180deg,#020617 0%,#0f172a 40%,#1e1b4b 100%)!important;color:#f1f5f9!important}
-html[data-theme="midnight"] header,html[data-theme="midnight"] nav{background:rgba(2,6,23,0.92)!important;backdrop-filter:blur(12px)}
-html[data-theme="midnight"] .bg-background,html[data-theme="midnight"] .bg-surface{background:transparent!important}
-html[data-theme="midnight"] .bg-surface-container-lowest{background:rgba(15,23,42,0.85)!important;backdrop-filter:blur(8px)}
-html[data-theme="midnight"] .bg-surface-container-low{background:rgba(2,6,23,0.8)!important}
-html[data-theme="midnight"] .text-on-surface{color:#f1f5f9!important}
-html[data-theme="midnight"] .text-on-surface-variant{color:#94a3b8!important}
-html[data-theme="midnight"] .text-primary{color:#f59e0b!important}
-html[data-theme="midnight"] .text-primary-container{color:#fbbf24!important}
-html[data-theme="midnight"] .bg-primary-container{background:#d97706!important}
-html[data-theme="midnight"] .letter-tile{background:rgba(15,23,42,0.9)!important;border-color:#f59e0b!important;color:#f1f5f9!important}
-
-/* ── THEME: DESERT GOLD ── */
-html[data-theme="desert"]{--accent:#d97706;--tile-shadow:#b45309;--bg-primary:#fffbeb}
-html[data-theme="desert"] body{background:linear-gradient(160deg,#fffbeb 0%,#fef3c7 40%,#fde68a 70%,#fcd34d 100%)!important}
-html[data-theme="desert"] .text-primary{color:#92400e!important}
-html[data-theme="desert"] .text-primary-container{color:#d97706!important}
-html[data-theme="desert"] .bg-primary-container{background:#d97706!important}
-html[data-theme="desert"] .bg-surface-container-lowest{background:rgba(255,255,255,0.8)!important}
-html[data-theme="desert"] .bg-surface-container-low{background:rgba(254,243,199,0.8)!important}
-html[data-theme="desert"] .letter-tile{background:rgba(255,251,235,0.95)!important;border-color:#d97706!important;color:#92400e!important}
-html[data-theme="desert"] header{background:rgba(255,251,235,0.9)!important;backdrop-filter:blur(12px)}
-
-/* ── THEME: SNOWY CASTLE (1000 coins premium) ── */
-html[data-theme="snowy"]{--accent:#60a5fa;--tile-shadow:#2563eb;--bg-primary:#eff6ff}
-html[data-theme="snowy"] body{background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 30%,#f0f9ff 60%,#e0f2fe 100%)!important;color:#1e3a5f!important}
-html[data-theme="snowy"] header{background:rgba(219,234,254,0.85)!important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(147,197,253,0.4)!important}
-html[data-theme="snowy"] nav{background:rgba(219,234,254,0.88)!important;backdrop-filter:blur(16px)}
-html[data-theme="snowy"] .bg-background,html[data-theme="snowy"] .bg-surface{background:transparent!important}
-html[data-theme="snowy"] .bg-surface-container-lowest{background:rgba(255,255,255,0.65)!important;backdrop-filter:blur(12px);border:1px solid rgba(147,197,253,0.3)!important;box-shadow:0 4px 24px rgba(96,165,250,0.1)!important}
-html[data-theme="snowy"] .bg-surface-container-low{background:rgba(219,234,254,0.6)!important;backdrop-filter:blur(8px)}
-html[data-theme="snowy"] .bg-surface-container{background:rgba(191,219,254,0.5)!important}
-html[data-theme="snowy"] .text-on-surface{color:#1e3a5f!important}
-html[data-theme="snowy"] .text-on-surface-variant{color:#3b82a0!important}
-html[data-theme="snowy"] .text-primary{color:#1d4ed8!important}
-html[data-theme="snowy"] .text-primary-container{color:#60a5fa!important}
-html[data-theme="snowy"] .bg-primary-container{background:#3b82f6!important}
-html[data-theme="snowy"] .letter-tile{background:rgba(255,255,255,0.75)!important;backdrop-filter:blur(4px);border:1.5px solid rgba(96,165,250,0.5)!important;color:#1d4ed8!important;box-shadow:0 4px 0 0 #2563eb,0 0 12px rgba(96,165,250,0.2)!important}
-html[data-theme="snowy"] .text-outline{color:#60a5fa!important}
-html[data-theme="snowy"] .border-outline-variant{border-color:rgba(147,197,253,0.4)!important}
-
-/* Theme animation canvas */
-#theme-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.screen.active{position:relative;z-index:1}
-#bottom-nav{position:relative;z-index:10}
-</style>
+  <link rel="stylesheet" href="ayocross.css"/>
 </head>
 <body class="bg-background font-body text-on-surface antialiased overflow-x-hidden">
 
@@ -215,17 +79,22 @@ html[data-theme="snowy"] .border-outline-variant{border-color:rgba(147,197,253,0
 </div>
 
 <!-- ══════════════ HOME ══════════════ -->
-<div id="screen-home" class="screen bg-background pb-32">
-  <header class="bg-background sticky top-0 z-40 px-6 py-4 flex justify-between items-center">
-    <h1 class="font-headline font-black text-2xl text-primary uppercase tracking-tight">AYO CROSS</h1>
-    <div class="flex items-center gap-2">
+<div id="screen-home" class="screen bg-background pb-32 active">
+  <header class="bg-[#f7f6f5] dark:bg-neutral-900 docked full-width top-0 pt-safe z-50 flex justify-between items-center w-full px-6 py-4">
+    <div class="flex items-center gap-3">
+      <button onclick="showScreen('screen-category')" class="text-[#8c4a00] dark:text-[#fd8b00] hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">
+        <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+      </button>
+      <h1 class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-2xl font-black text-[#8c4a00] dark:text-[#fd8b00] uppercase">AYO CROSS</h1>
+    </div>
+    <div class="flex items-center gap-4">
       <div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full">
-        <span class="material-symbols-outlined text-error-container text-base" style="font-variation-settings:'FILL' 1">local_fire_department</span>
-        <span class="font-headline font-bold text-sm" id="h-streak">0</span>
+        <span class="material-symbols-outlined text-error-container text-lg" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+        <span class="font-headline font-bold text-sm text-on-surface" id="h-streak">0</span>
       </div>
       <div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full">
-        <span class="material-symbols-outlined text-primary-container text-base" style="font-variation-settings:'FILL' 1">monetization_on</span>
-        <span class="font-headline font-bold text-sm" id="h-coins">50</span>
+        <span class="material-symbols-outlined text-primary-fixed text-lg" data-icon="monetization_on" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+        <span class="font-headline font-bold text-sm text-on-surface" id="h-coins">50</span>
       </div>
       <button onclick="showScreen('screen-profile')" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-xl active:scale-90 transition-transform" id="h-avatar">🦁</button>
     </div>
@@ -350,23 +219,25 @@ html[data-theme="snowy"] .border-outline-variant{border-color:rgba(147,197,253,0
 
 <!-- ══════════════ GAME ══════════════ -->
 <div id="screen-game" class="screen bg-background pb-36">
-  <header class="bg-background sticky top-0 z-40 px-4 py-3 flex justify-between items-center">
-    <button onclick="showScreen('screen-category')" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container active:scale-90 transition-all">
-      <span class="material-symbols-outlined text-on-surface">arrow_back</span>
-    </button>
-    <div class="flex items-center gap-2">
-      <div class="flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-full">
-        <span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings:'FILL' 1">monetization_on</span>
-        <span class="font-headline font-bold text-sm" id="g-coins">50</span>
-      </div>
-      <div class="flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-full">
-        <span class="material-symbols-outlined text-error-container text-sm" style="font-variation-settings:'FILL' 1">local_fire_department</span>
-        <span class="font-headline font-bold text-sm" id="g-streak">0</span>
+  <header class="bg-[#f7f6f5] dark:bg-neutral-900 docked full-width top-0 pt-safe z-50 flex justify-between items-center w-full px-6 py-4">
+    <div class="flex items-center gap-3">
+      <button onclick="showScreen('screen-category')" class="text-[#8c4a00] dark:text-[#fd8b00] hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">
+        <span class="material-symbols-outlined">grid_view</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-headline font-bold px-2 py-1 rounded-full bg-surface-container text-on-surface-variant" id="g-mode-badge">NORMAL</span>
+        <span class="font-label font-bold text-sm text-on-surface-variant" id="g-level-lbl">Level 1</span>
       </div>
     </div>
-    <div class="flex items-center gap-2">
-      <span class="text-xs font-headline font-bold px-2 py-1 rounded-full bg-surface-container text-on-surface-variant" id="g-mode-badge">NORMAL</span>
-      <span class="font-label font-bold text-sm text-on-surface-variant" id="g-level-lbl">Level 1</span>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full">
+        <span class="material-symbols-outlined text-error-container text-lg" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+        <span class="font-headline font-bold text-sm text-on-surface" id="g-streak">0</span>
+      </div>
+      <div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full">
+        <span class="material-symbols-outlined text-primary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+        <span class="font-headline font-bold text-sm text-on-surface" id="g-coins">50</span>
+      </div>
     </div>
   </header>
   <div id="g-timer-wrap" class="px-6 mb-1" style="display:none">
@@ -383,48 +254,93 @@ html[data-theme="snowy"] .border-outline-variant{border-color:rgba(147,197,253,0
     <span class="material-symbols-outlined text-xl text-error-container" id="life-3" style="font-variation-settings:'FILL' 1">favorite</span>
   </div>
   <main class="px-6 pt-2 space-y-3">
-    <div class="text-center">
-      <p class="font-label text-xs font-bold uppercase tracking-widest text-primary opacity-60 mb-1" id="g-category-lbl"></p>
-      <h2 class="font-headline font-bold text-lg text-on-surface" id="g-theme-lbl">Theme</h2>
-      <p class="text-xs text-on-surface-variant font-medium mt-0.5" id="g-progress-lbl">0 / 0 words</p>
+    <div class="relative bg-surface-container-low rounded-lg p-8 flex flex-col items-center justify-center text-center overflow-hidden min-h-[120px] mb-4">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-12 -mt-12"></div>
+      <div class="absolute bottom-0 left-0 w-24 h-24 bg-tertiary/5 rounded-full -ml-8 -mb-8"></div>
+      <span class="font-label text-xs font-bold uppercase tracking-widest text-primary mb-2 opacity-60" id="g-category-lbl"></span>
+      <h2 class="font-body text-xl font-semibold text-on-surface px-4 leading-snug" id="g-theme-lbl">Theme</h2>
+      <p class="text-xs text-on-surface-variant font-medium mt-2" id="g-progress-lbl">0 / 0 words</p>
+
+      <!-- Progress Bar -->
+      <div class="w-[80%] max-w-[280px] mx-auto mt-4 h-2 bg-surface-container-high rounded-full overflow-hidden">
+        <div id="g-progress-bar" class="h-full w-0 bg-gradient-to-r from-primary to-primary-container rounded-full transition-all duration-300"></div>
+      </div>
     </div>
     <div id="words-container" class="space-y-4"></div>
   </main>
+  <nav class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex justify-around items-center px-4 py-2 bg-[#ffffff]/60 dark:bg-neutral-950/60 backdrop-blur-xl w-[90%] max-w-md rounded-full shadow-[0_20px_40px_rgba(46,47,47,0.06)]">
+    <!-- Hint Button -->
+    <button onclick="useHint()" class="bg-[#fd8b00] text-white rounded-full p-4 scale-110 -translate-y-2 relative group active:scale-90 transition-all duration-300 ease-out">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+      <!-- Attention grabbing ping indicator -->
+      <span class="absolute top-0 right-0 flex h-4 w-4">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+        <span class="relative inline-flex items-center justify-center rounded-full h-4 w-4 bg-tertiary-fixed text-[10px] font-black text-[#004a3f]" id="g-hints-badge">3</span>
+      </span>
+    </button>
+    <button onclick="watchAd()" class="text-neutral-600 dark:text-neutral-400 p-4 hover:bg-[#e2e2e1] dark:hover:bg-neutral-800 rounded-full active:scale-90 transition-all duration-300 ease-out">
+      <span class="material-symbols-outlined text-2xl" data-icon="video_ad" style="font-variation-settings:'FILL' 1">smart_display</span>
+    </button>
+    <button onclick="doShuffle()" class="text-neutral-600 dark:text-neutral-400 p-4 hover:bg-[#e2e2e1] dark:hover:bg-neutral-800 rounded-full active:scale-90 transition-all duration-300 ease-out">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1">shuffle</span>
+    </button>
+    <button onclick="nextLevel()" class="text-neutral-600 dark:text-neutral-400 p-4 hover:bg-[#e2e2e1] dark:hover:bg-neutral-800 rounded-full active:scale-90 transition-all duration-300 ease-out">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1">skip_next</span>
+    </button>
   <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 px-4 py-2 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl rounded-full shadow-[0_10px_40px_rgba(46,47,47,0.12)]">
-    <button onclick="useHint()" class="relative flex items-center justify-center p-3 rounded-full bg-primary-container text-white shadow-[0_4px_0_var(--tile-shadow,#ea8000)] active:shadow-none active:translate-y-1 transition-all mr-1">
-      <span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1">lightbulb</span>
+    <button onclick="useHint()" aria-label="Use hint" title="Use hint" class="relative flex items-center justify-center p-3 rounded-full bg-primary-container text-white shadow-[0_4px_0_var(--tile-shadow,#ea8000)] active:shadow-none active:translate-y-1 transition-all mr-1">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1" aria-hidden="true">lightbulb</span>
       <span class="absolute -top-1 -right-1 w-5 h-5 bg-white rounded-full flex items-center justify-center text-[9px] font-headline font-black text-primary border border-outline-variant" id="g-hints-badge">3</span>
     </button>
-    <button onclick="watchAd()" class="flex items-center justify-center p-3 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90 transition-all"><span class="material-symbols-outlined text-xl">youtube_ad</span></button>
-    <button onclick="doShuffle()" class="flex items-center justify-center p-3 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90 transition-all"><span class="material-symbols-outlined text-xl">shuffle</span></button>
-    <button onclick="nextLevel()" class="flex items-center justify-center p-3 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90 transition-all"><span class="material-symbols-outlined text-xl">skip_next</span></button>
+    <button onclick="watchAd()" aria-label="Watch ad" title="Watch ad" class="flex items-center justify-center p-3 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90 transition-all"><span class="material-symbols-outlined text-xl" aria-hidden="true">youtube_ad</span></button>
+    <button onclick="doShuffle()" aria-label="Shuffle letters" title="Shuffle letters" class="flex items-center justify-center p-3 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90 transition-all"><span class="material-symbols-outlined text-xl" aria-hidden="true">shuffle</span></button>
+    <button onclick="nextLevel()" aria-label="Next level" title="Next level" class="flex items-center justify-center p-3 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90 transition-all"><span class="material-symbols-outlined text-xl" aria-hidden="true">skip_next</span></button>
   </nav>
 </div>
 
 <!-- ══════════════ VICTORY ══════════════ -->
-<div id="screen-victory" class="screen fixed inset-0 z-50 flex items-center justify-center p-6 bg-on-background/50 backdrop-blur-sm">
-  <div class="w-full max-w-sm bg-surface-container-lowest rounded-lg overflow-hidden shadow-2xl">
-    <div class="w-full bg-gradient-to-b from-primary-container to-surface-container-low pt-10 pb-6 text-center relative overflow-hidden">
-      <div class="absolute -top-6 -left-6 w-28 h-28 bg-white/10 rounded-full"></div>
-      <div class="relative z-10 mb-3 inline-flex items-center justify-center w-20 h-20 bg-surface-container-lowest rounded-full shadow-lg ring-4 ring-white/20">
-        <span class="material-symbols-outlined text-5xl text-primary-container" style="font-variation-settings:'FILL' 1">workspace_premium</span>
+<div id="screen-victory" class="screen fixed inset-0 z-50 flex items-center justify-center p-6 bg-on-background/50 backdrop-blur-sm" style="display:none">
+  <div class="w-full max-w-md bg-surface-container-low rounded-lg shadow-[0_20px_40px_rgba(46,47,47,0.15)] overflow-hidden flex flex-col items-center text-center">
+    <!-- Modal Header / Decorative Area -->
+    <div class="w-full bg-gradient-to-b from-primary-container to-surface-container-low pt-12 pb-8 relative overflow-hidden">
+      <!-- Abstract Background Shapes -->
+      <div class="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+      <div class="absolute -top-5 -right-5 w-24 h-24 bg-tertiary-container/20 rounded-full blur-xl"></div>
+      <!-- Main Icon -->
+      <div class="relative z-10 mb-4 inline-flex items-center justify-center w-28 h-28 bg-surface-container-lowest rounded-full shadow-lg ring-8 ring-white/20">
+        <span class="material-symbols-outlined text-7xl text-primary-fixed leading-none" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
       </div>
-      <h1 class="font-headline font-black text-3xl text-on-primary-container">LEVEL UP!</h1>
-      <p class="font-label font-bold uppercase tracking-widest text-primary text-xs mt-1" id="v-label">Magnificent!</p>
+      <h1 class="font-headline font-black text-4xl text-on-primary-container tracking-tight text-shadow-tactile">LEVEL UP</h1>
+      <p class="font-label text-primary font-bold uppercase tracking-widest mt-1" id="v-label">Magnificent!</p>
     </div>
-    <div class="px-6 pb-8 pt-5 space-y-4">
-      <div class="flex justify-center gap-3" id="v-stars">
+    <!-- Content -->
+    <div class="w-full px-8 pb-10 space-y-8">
+      <div class="flex justify-center gap-3 pt-4" id="v-stars">
         <span class="material-symbols-outlined text-4xl text-outline-variant" id="vs1">star</span>
         <span class="material-symbols-outlined text-4xl text-outline-variant" id="vs2">star</span>
         <span class="material-symbols-outlined text-4xl text-outline-variant" id="vs3">star</span>
       </div>
-      <div class="bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-4 flex items-center justify-center gap-3">
-        <span class="material-symbols-outlined text-primary-container" style="font-variation-settings:'FILL' 1">monetization_on</span>
-        <span class="font-headline font-black text-2xl text-on-surface" id="v-coins">+5</span>
-        <span class="font-label text-sm text-on-surface-variant font-bold uppercase tracking-wide">coins</span>
+      <!-- Rewards Section -->
+      <div class="bg-surface-container-lowest rounded-lg p-6 flex flex-col items-center shadow-sm relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+        <span class="font-label text-sm text-outline font-bold tracking-wider uppercase mb-3">Rewards Earned</span>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-primary-container/10 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+          </div>
+          <span class="text-3xl font-headline font-extrabold text-on-surface" id="v-coins">+5</span><span class="font-label text-sm text-on-surface-variant font-bold uppercase tracking-wide">coins</span>
+        </div>
       </div>
-      <button onclick="victoryNext()" class="w-full py-4 rounded-full bg-primary-container text-white font-headline font-extrabold text-lg shadow-[0_6px_0_var(--tile-shadow,#ea8000)] active:shadow-none active:translate-y-1 transition-all flex items-center justify-center gap-2">NEXT LEVEL <span class="material-symbols-outlined text-xl">arrow_forward</span></button>
-      <button onclick="showScreen('screen-home')" class="w-full py-2 text-on-surface-variant font-label font-bold text-sm">Back to menu</button>
+      <!-- Actions -->
+      <div class="space-y-3 pt-2">
+        <button onclick="victoryNext()" class="w-full bg-primary-container text-on-primary-container py-4 rounded-full font-headline font-black text-lg shadow-lg scale-105 active:scale-95 active:shadow-md transition-all flex justify-center items-center gap-2 tracking-wide">
+          NEXT LEVEL
+          <span class="material-symbols-outlined" style="font-variation-settings: 'wght' 700;">arrow_forward</span>
+        </button>
+        <button onclick="showScreen('screen-home')" class="w-full py-4 rounded-full font-headline font-bold text-outline hover:bg-surface-container-highest hover:text-on-surface active:bg-surface-container-high transition-colors">
+          Back to Menu
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -592,7 +508,7 @@ html[data-theme="snowy"] .border-outline-variant{border-color:rgba(147,197,253,0
 <nav id="bottom-nav" class="fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-4 pb-5 pt-3 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-6px_30px_rgba(46,47,47,0.06)] rounded-t-[2rem]" style="display:none">
   <button id="nb-home" onclick="showScreen('screen-home')" class="flex flex-col items-center justify-center p-2 text-on-surface-variant active:scale-90 transition-transform gap-0.5"><span class="material-symbols-outlined text-2xl nav-icon">grid_view</span><span class="font-headline font-bold text-[10px] uppercase tracking-wider nav-lbl">Home</span></button>
   <button id="nb-lb" onclick="showScreen('screen-leaderboard')" class="flex flex-col items-center justify-center p-2 text-on-surface-variant active:scale-90 transition-transform gap-0.5"><span class="material-symbols-outlined text-2xl nav-icon">leaderboard</span><span class="font-headline font-bold text-[10px] uppercase tracking-wider nav-lbl">Rankings</span></button>
-  <button id="nb-events" onclick="showScreen('screen-events')" class="flex flex-col items-center justify-center bg-primary-container text-white rounded-full w-14 h-14 -mt-5 shadow-lg shadow-primary-container/30 active:scale-90 transition-transform"><span class="material-symbols-outlined text-2xl">military_tech</span></button>
+  <button id="nb-events" onclick="showScreen('screen-events')" aria-label="Events" title="Events" class="flex flex-col items-center justify-center bg-primary-container text-white rounded-full w-14 h-14 -mt-5 shadow-lg shadow-primary-container/30 active:scale-90 transition-transform focus-visible:ring-4 focus-visible:ring-primary-container focus-visible:outline-none"><span class="material-symbols-outlined text-2xl" aria-hidden="true">military_tech</span></button>
   <button id="nb-store" onclick="showScreen('screen-store')" class="flex flex-col items-center justify-center p-2 text-on-surface-variant active:scale-90 transition-transform gap-0.5"><span class="material-symbols-outlined text-2xl nav-icon">shopping_bag</span><span class="font-headline font-bold text-[10px] uppercase tracking-wider nav-lbl">Store</span></button>
   <button id="nb-profile" onclick="showScreen('screen-profile')" class="flex flex-col items-center justify-center p-2 text-on-surface-variant active:scale-90 transition-transform gap-0.5"><span class="material-symbols-outlined text-2xl nav-icon">person</span><span class="font-headline font-bold text-[10px] uppercase tracking-wider nav-lbl">Profile</span></button>
 </nav>
@@ -603,7 +519,7 @@ html[data-theme="snowy"] .border-outline-variant{border-color:rgba(147,197,253,0
 // ═══════════════════════════════════════════
 const SK='ayocross_v2';
 const DEF={username:'',avatar:'🦁',vip:false,firstLaunch:true,onboardingPack:'All',coins:50,hints:3,currentLevel:0,pack:'All',mode:'Normal',levelProgress:{},streak:0,lastPlayedDate:'',bestStreak:0,totalLevels:0,totalWords:0,totalCoins:0,dailySolvedDate:'',lastNaijaFridayDate:'',marathonProgress:0,comebackClaimedDate:'',lastActiveDate:'',beginnerBonusExpiry:'',ownedThemes:[],activeTheme:'default',settings:{sound:true,music:false,haptic:true,darkMode:false,notifyDaily:true,notifyEvents:false},leaderboard:[],history:[],extraFound:{},_marathonRewarded:false,_seenRules:{}};
-let S=JSON.parse(JSON.stringify(DEF));
+let S=JSON.parse(JSON.stringify(DEF)); window.S = S;
 function loadS(){try{const r=localStorage.getItem(SK);if(r){const p=JSON.parse(r);S=deepMerge(DEF,p);}}catch(e){S=JSON.parse(JSON.stringify(DEF));}}
 function saveS(){try{localStorage.setItem(SK,JSON.stringify(S));}catch(e){}}
 function deepMerge(t,src){const r={...t};for(const k of Object.keys(src)){if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k])){r[k]=deepMerge(t[k]||{},src[k]);}else{r[k]=src[k];}}return r;}
@@ -762,6 +678,31 @@ initSounds();
 // ONBOARDING
 // ═══════════════════════════════════════════
 let _obSlide=0,_obAvatar='🦁',_obPack='All';
+function escapeHTML(str) {
+  if (typeof str !== 'string') return str;
+  return str.replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;'
+  }[tag]));
+}
+
+function playSound(name, pitch=1.0) {
+    if(!S.settings||!S.settings.sound) return;
+    try { if (SND[name] && SND[name].rate) { SND[name].rate(pitch); } if (SND[name]) { SND[name].stop(); SND[name].play(); } } catch(e){}
+}
+
+function showFloatingText(msg) {
+    const el = document.createElement('div');
+    el.className = 'floating-text';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+}
+
+let lastSolveTime=0, currentCombo=0;
 
 function obShowSlide(n){
   document.querySelectorAll('.ob-slide').forEach((s,i)=>s.classList.toggle('active',i===n));
@@ -972,11 +913,11 @@ let _lbPeriod='daily';
 
 function startGame(levelIndex){
   S.currentLevel=levelIndex;saveS();
-  
+
   // Ensure we fallback to 'All' category internally if we're on a daily
   _currentCategory = S.pack === 'Daily' ? 'All' : S.pack;
   activeLevels = S.pack === 'Daily' || S.pack === 'All' ? LEVELS : LEVELS.filter(l => l.category === S.pack);
-  
+
   showScreen('screen-game');
   loadLevel(true); // true means new session -> resets global mode states (lives, blitz timer)
 }
@@ -1015,7 +956,7 @@ function loadLevel(isNewSession = false){
   if(livesRow)livesRow.style.display=S.mode==='Survival'?'flex':'none';
   updateLivesDisplay();
 
-  // TIMER LOGIC: Only restart blitz timer on a NEW session. 
+  // TIMER LOGIC: Only restart blitz timer on a NEW session.
   if (S.mode === 'Timed') {
       if(el('g-timer-wrap'))el('g-timer-wrap').style.display='block';
       startTimer(60); // Restarts every level
@@ -1038,6 +979,9 @@ function updateProgressLabel(){
   const done=currentGuess.filter((g,i)=>g.join('')===lv.words[i].answer).length;
   const el=document.getElementById('g-progress-lbl');
   if(el)el.textContent=`${done} / ${lv.words.length} words`;
+
+  const pbar=document.getElementById('g-progress-bar');
+  if(pbar) pbar.style.width = `${(done / lv.words.length) * 100}%`;
 }
 
 function updateLivesDisplay(){
@@ -1049,13 +993,15 @@ function updateLivesDisplay(){
 function renderNormalLevel(lv) {
   const c = document.getElementById('words-container'); if (!c) return;
   c.innerHTML = lv.words.map((w, i) => `
-    <div class="bg-surface-container-low rounded-lg p-5 space-y-3">
+    <div class="bg-surface-container-low rounded-lg p-5 space-y-3 mb-6 shadow-sm border border-outline-variant/10">
       <p class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Clue</p>
-      <p class="font-body text-base font-semibold text-on-surface leading-snug">${w.clue}</p>
+      <p class="font-headline font-bold text-lg text-on-surface leading-tight mb-4">${escapeHTML(w.clue)}</p>
+      <div class="flex justify-center gap-2 mb-6" id="ans-${i}"></div>
+      <div id="ltrs-${i}" class="grid grid-cols-4 gap-4 max-w-sm mx-auto pt-6 border-t border-outline-variant/10"></div>
       <div class="flex justify-center gap-1.5 flex-wrap" id="ans-${i}"></div>
-      <div class="flex justify-center gap-2 flex-wrap" id="ltrs-${i}"></div>
+      <div class="flex justify-center gap-2 flex-wrap mt-2" id="ltrs-${i}"></div>
     </div>`).join('');
-    
+
   lv.words.forEach((_, i) => { renderBoxes(i); renderLetters(i); });
 }
 
@@ -1067,13 +1013,16 @@ function renderBoxes(wi) {
   
   const el = document.getElementById(`ans-${wi}`); if (!el) return;
   el.innerHTML = word.split('').map((ch, i) => {
-    const c = g[i] || ''; // Handle empty slots visually without shifting
-    let cls = 'ans-slot w-11 min-h-[48px] border-2 rounded-sm font-headline font-bold text-xl cursor-pointer select-none transition-all duration-200 ';
-    if (done) cls += 'correct bg-tertiary-container border-tertiary text-on-tertiary-container';
-    else if (c) cls += 'filled bg-surface-container-lowest border-primary-container text-primary shadow-sm';
-    else cls += 'bg-surface-container-high border-outline-variant/40';
-    
-    return `<div class="${cls}" style="min-width:40px" onclick="eraseLetter(${wi}, ${i})">${c || ''}</div>`;
+    const c = g[i] || '';
+    let htmlStr = '';
+    if (done) {
+      htmlStr = `<div class="w-12 h-14 bg-tertiary-container border-2 border-tertiary rounded-sm flex items-center justify-center cursor-pointer transition-all duration-200" onclick="eraseLetter(${wi}, ${i})"><span class="font-headline text-3xl font-bold text-on-tertiary-container">${c}</span></div>`;
+    } else if (c) {
+      htmlStr = `<div class="w-12 h-14 bg-surface-container-lowest border-2 border-primary rounded-sm flex items-center justify-center cursor-pointer transition-all duration-200" onclick="eraseLetter(${wi}, ${i})"><span class="font-headline text-3xl font-bold text-primary">${c}</span></div>`;
+    } else {
+      htmlStr = `<div class="w-12 h-14 bg-surface-container-high rounded-sm flex items-center justify-center cursor-pointer transition-all duration-200" onclick="eraseLetter(${wi}, ${i})"><div class="w-1.5 h-1.5 bg-on-surface-variant/30 rounded-full"></div></div>`;
+    }
+    return htmlStr;
   }).join('');
 }
 
@@ -1082,7 +1031,6 @@ function renderLetters(wi) {
   const word = lv.words[wi].answer;
   const el = document.getElementById(`ltrs-${wi}`); if (!el) return;
 
-  // Init/Cache scrambled order so tiles don't shuffle mid-play
   if (!scrambledCache[wi]) scrambledCache[wi] = [...word].sort(() => Math.random() - 0.5);
   const letters = scrambledCache[wi];
 
@@ -1090,19 +1038,20 @@ function renderLetters(wi) {
   (currentGuess[wi] || []).forEach(char => { if(char) guessCounts[char] = (guessCounts[char] || 0) + 1; });
 
   if (el.children.length === 0) {
-      el.innerHTML = letters.map((l, index) => `<button class="letter-tile w-12 h-12 rounded-sm flex items-center justify-center font-headline font-extrabold text-xl select-none transition-all duration-150" data-l="${l}" data-idx="${index}"></button>`).join('');
-      setupSwipe(wi); // Attach high-perf swipe listener ONCE
+      el.className = "grid grid-cols-4 gap-4 max-w-sm mx-auto";
+      el.innerHTML = letters.map((l, index) => `<button class="letter-tile w-full aspect-square bg-surface-container-lowest rounded-sm flex items-center justify-center transition-all duration-150 select-none" data-l="${l}" data-idx="${index}"><span class="font-headline text-2xl font-extrabold text-on-surface pointer-events-none">${l}</span></button>`).join('');
+      setupSwipe(wi); 
   }
 
-  // Update classes instead of rebuilding DOM (fixes swipe lag)
   Array.from(el.children).forEach(btn => {
       const l = btn.dataset.l;
-      btn.textContent = l;
       if (guessCounts[l] > 0) {
           guessCounts[l]--;
-          btn.className = "letter-tile w-12 h-12 rounded-sm flex items-center justify-center font-headline font-extrabold text-xl select-none transition-all duration-150 bg-surface-container-high text-on-surface-variant/30 border border-transparent scale-95 pointer-events-none"; 
+          btn.className = "letter-tile w-full aspect-square bg-surface-container-high rounded-sm flex items-center justify-center transition-all duration-150 select-none scale-95 pointer-events-none opacity-50";
+          btn.innerHTML = `<span class="font-headline text-2xl font-extrabold text-on-surface-variant pointer-events-none">${l}</span>`;
       } else {
-          btn.className = "letter-tile w-12 h-12 rounded-sm flex items-center justify-center font-headline font-extrabold text-xl select-none transition-all duration-150 bg-surface-container-lowest text-on-surface border border-outline-variant/30 shadow-sm cursor-pointer hover:bg-surface-container-low active:scale-95"; 
+          btn.className = "letter-tile w-full aspect-square bg-surface-container-lowest rounded-sm flex items-center justify-center transition-all duration-150 select-none cursor-pointer hover:bg-surface-container-low active:scale-95";
+          btn.innerHTML = `<span class="font-headline text-2xl font-extrabold text-on-surface pointer-events-none">${l}</span>`;
       }
   });
 }
@@ -1113,6 +1062,8 @@ function setupSwipe(wi) {
   const ac = new AbortController();
   container._swipeAbort = ac;
   let swiping = false;
+  // ⚡ Bolt: Cache button bounding rects on pointerdown to avoid elementFromPoint layout thrashing
+  let btnRects = [];
 
   const handlePick = (btn) => {
       if (!btn || btn.classList.contains('pointer-events-none')) return;
@@ -1120,17 +1071,29 @@ function setupSwipe(wi) {
   };
 
   container.addEventListener('pointerdown', e => {
-      e.preventDefault(); swiping = true; handlePick(e.target.closest('[data-l]'));
+      e.preventDefault(); swiping = true;
+      btnRects = Array.from(container.querySelectorAll('[data-l]')).map(btn => ({
+          btn,
+          rect: btn.getBoundingClientRect()
+      }));
+      handlePick(e.target.closest('[data-l]'));
   }, { signal: ac.signal, passive: false });
 
   container.addEventListener('pointermove', e => {
       if (!swiping) return;
       const touch = e.touches ? e.touches[0] : e;
-      const el = document.elementFromPoint(touch.clientX, touch.clientY);
-      if (el) { const btn = el.closest('[data-l]'); if (btn && container.contains(btn)) handlePick(btn); }
+      const x = touch.clientX;
+      const y = touch.clientY;
+      // ⚡ Bolt: Find hovered button using cached rects in O(N) memory/math time instead of DOM layout reflows
+      for (const {btn, rect} of btnRects) {
+          if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+              handlePick(btn);
+              break;
+          }
+      }
   }, { signal: ac.signal });
 
-  const endSwipe = () => { swiping = false; };
+  const endSwipe = () => { swiping = false; btnRects = []; };
   window.addEventListener('pointerup', endSwipe, { signal: ac.signal });
   window.addEventListener('pointercancel', endSwipe, { signal: ac.signal });
 }
@@ -1138,9 +1101,9 @@ function setupSwipe(wi) {
 function pickLetter(wi, letter) {
   if (!letter) return;
   const now = Date.now();
-  if (now - _lastPick < 50) return; 
+  if (now - _lastPick < 50) return;
   _lastPick = now;
-  
+
   const lv = LEVELS[S.currentLevel]; if (!lv) return;
   const word = lv.words[wi].answer;
   if (!currentGuess[wi]) currentGuess[wi] = [];
@@ -1148,7 +1111,7 @@ function pickLetter(wi, letter) {
   // Insert into first empty gap, or at end
   let insertIndex = currentGuess[wi].indexOf('');
   if (insertIndex === -1) insertIndex = currentGuess[wi].length;
-  
+
   if (insertIndex >= word.length || currentGuess[wi].join('') === word) return;
   
   currentGuess[wi][insertIndex] = letter;
@@ -1169,21 +1132,31 @@ function eraseLetter(wi, idx) {
 
 function checkAnswer(wi) {
   if (S.mode === 'Duel') { checkDuelAnswer(wi); return; }
-  
+
   const lv = LEVELS[S.currentLevel]; if (!lv) return;
   const word = lv.words[wi].answer;
-  
+
   const guessArr = currentGuess[wi] || [];
   if (guessArr.includes('') || guessArr.length !== word.length) return;
   
   const guess = guessArr.join('');
   
   if (guess === word) {
-    playSound('correct'); vib([20, 20, 40]);
+    const now = Date.now();
+    if (now - lastSolveTime < 5000) currentCombo++; else currentCombo = 1;
+    lastSolveTime = now;
+    const totalEarned = 2 + Math.floor(currentCombo / 2);
+    if (S.mode !== 'Zen') addCoins(totalEarned);
+
+    playSound('correct', Math.min(1.0 + (currentCombo * 0.1), 1.6)); 
+    vib([20, 20, 40]);
+    if (S.mode !== 'Zen') showFloatingText(`+${totalEarned} Coins! ${currentCombo > 1 ? '🔥x'+currentCombo : ''}`);
+    else showFloatingText('Great!');
+
     renderBoxes(wi); updateProgressLabel();
     
     const allDone = currentGuess.every((g, i) => g.join('') === lv.words[i].answer);
-    if (allDone) setTimeout(() => handleLevelComplete(), 400);
+    if (allDone) setTimeout(() => handleLevelComplete(), 600);
   } else {
     playSound('wrong'); vib([60, 30, 60]);
     wrongAnswers++; currentGuess[wi] = [];
@@ -1191,16 +1164,15 @@ function checkAnswer(wi) {
     if (S.mode === 'Survival') {
       survivalLives--; updateLivesDisplay();
       if (survivalLives <= 0) {
-          stopTimer(); showToast('💀 Game over!', 3000); 
+          stopTimer(); showToast('💀 Game over!', 3000);
           setTimeout(() => showScreen('screen-home'), 2500); return;
       }
       showToast(`Wrong! ${survivalLives} lives left`);
     } else if (S.mode !== 'Zen') {
       addCoins(-2); showToast('Wrong! -2 coins');
     } else { showToast('Not quite — try again!'); }
-    
     const ansEl = document.getElementById(`ans-${wi}`);
-    if (ansEl) { ansEl.style.animation = 'none'; ansEl.offsetHeight; ansEl.style.animation = 'shake 0.3s ease'; }
+    if (ansEl) { ansEl.style.animation = 'none'; ansEl.offsetHeight; const isDying = (S.mode === 'Survival' && survivalLives === 1); ansEl.style.animation = isDying ? 'violent-shake 0.4s ease' : 'shake 0.3s ease'; }
     renderBoxes(wi); renderLetters(wi);
   }
 }
@@ -1232,8 +1204,8 @@ function handleLevelComplete() {
 
   if (S.mode === 'Survival') {
     S.marathonProgress = (S.marathonProgress || 0) + 1;
-    if (S.marathonProgress >= 10 && !S._marathonRewarded) { 
-        S._marathonRewarded = true; addCoins(100); showToast('🏅 Marathon done! +100 coins!', 4000); 
+    if (S.marathonProgress >= 10 && !S._marathonRewarded) {
+        S._marathonRewarded = true; addCoins(100); showToast('🏅 Marathon done! +100 coins!', 4000);
     }
   }
 
@@ -1249,6 +1221,7 @@ function handleLevelComplete() {
   // Continuous Modes immediately route without victory screen
   if (S.mode === 'Survival' || S.mode === 'Blitz') {
       playSound('levelup');
+      showFloatingText('LEVEL UP!');
       showToast(`+${earned} coins! Keep going!`, 1500);
       setTimeout(() => loadLevel(false), 800); // Pass false so we don't reset lives/timers
       return;
@@ -1271,12 +1244,12 @@ function showVictory(stars, coins){
   showScreen('screen-victory');launchConfetti();
 }
 
-function victoryNext() { 
+function victoryNext() {
   if (S.pack === 'Daily') {
       showScreen('screen-home'); // Daily maps back to home
   } else {
-      showScreen('screen-game'); 
-      loadLevel(false); 
+      showScreen('screen-game');
+      loadLevel(false);
   }
 }
 
@@ -1311,7 +1284,7 @@ function stopTimer(){clearInterval(timerInt);timerInt=null;}
 function useHint(){
   const lv=LEVELS[S.currentLevel];if(!lv)return;
   if(S.mode==='Hard'){showToast('Hints disabled in Hard Mode!');return;}
-  if (S.hints <= 0) { if (S.coins < 5) { showToast('Not enough coins or hints! Visit Store.'); return; } if (!spendCoins(5)) return; } 
+  if (S.hints <= 0) { if (S.coins < 5) { showToast('Not enough coins or hints! Visit Store.'); return; } if (!spendCoins(5)) return; }
   else { S.hints--; const b = document.getElementById('g-hints-badge'); if (b) b.textContent = S.hints; }
 
   for(let wi=0;wi<lv.words.length;wi++){
@@ -1368,7 +1341,7 @@ function renderBonusLevel(lv){
     const letters = scrambledCache[i];
     return`<div class="bg-surface-container-low rounded-lg p-5 space-y-3">
       <div class="flex items-center justify-between"><p class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Find hidden words</p><span class="text-xs font-headline font-bold text-tertiary">${pct}% found</span></div>
-      <p class="font-body text-sm font-semibold text-on-surface">${w.clue}</p>
+      <p class="font-body text-sm font-semibold text-on-surface">${escapeHTML(w.clue)}</p>
       <p class="text-xs text-on-surface-variant">Letters from: <strong>${w.answer}</strong> · ${possible.length} possible</p>
       <div class="flex justify-center gap-2 flex-wrap">${letters.map(l=>`<button class="letter-tile w-11 h-11 bg-surface-container-lowest rounded-sm font-headline font-extrabold text-lg text-on-surface border border-outline-variant/20 shadow-sm active:scale-95 transition-transform" onclick="addBonusLetter(${i},'${l}')">${l}</button>`).join('')}</div>
       <div class="flex gap-2">
@@ -1405,7 +1378,7 @@ async function submitBonus(wi){
       catch(e){ valid=false; }
   }
 
-  if(valid){ S.extraFound[key].push(word);addCoins(3);saveS();playSound('correct'); showToast(`+3 coins! Found "${word}"`);inp.value='';renderBonusLevel(lv); } 
+  if(valid){ S.extraFound[key].push(word);addCoins(3);saveS();playSound('correct'); showToast(`+3 coins! Found "${word}"`);inp.value='';renderBonusLevel(lv); }
   else {showToast('Not a valid English word');inp.value='';}
 }
 
@@ -1415,7 +1388,7 @@ function renderHardLevel(lv){
   c.innerHTML=lv.words.map((w,i)=>`
     <div class="bg-surface-container-low rounded-lg p-5 space-y-3">
       <p class="font-label text-xs font-bold uppercase tracking-widest text-error opacity-70">Hard Mode — type from memory</p>
-      <p class="font-body text-base font-semibold text-on-surface">${w.clue}</p>
+      <p class="font-body text-base font-semibold text-on-surface">${escapeHTML(w.clue)}</p>
       <div class="flex justify-center gap-1.5 flex-wrap" id="ans-${i}"></div>
       <div class="flex gap-2">
         <input id="hard-inp-${i}" type="text" maxlength="${w.answer.length}" placeholder="Type answer..." autocapitalize="characters" style="text-transform:uppercase;flex:1;padding:10px 16px;border-radius:9999px;border:2px solid #adadac;font-family:Plus Jakarta Sans;font-weight:600;outline:none;background:white;color:#2e2f2f"/>
@@ -1440,13 +1413,13 @@ function renderDuelLevel(lv){
   const p1=_duelP1Name||'Player 1';const p2=_duelP2Name||'Player 2';
   c.innerHTML=`
     <div class="flex justify-center gap-4 mb-2">
-      <div class="flex flex-col items-center px-5 py-3 rounded-lg transition-colors ${p?'bg-primary-container text-white shadow-md scale-105':'bg-surface-container-high text-on-surface opacity-70'}"><span class="font-headline font-black text-2xl">${duelScores[0]}</span><span class="font-label font-bold text-xs uppercase opacity-80">${p1}</span></div>
+      <div class="flex flex-col items-center px-5 py-3 rounded-lg transition-colors ${p?'bg-primary-container text-white shadow-md scale-105':'bg-surface-container-high text-on-surface opacity-70'}"><span class="font-headline font-black text-2xl">${duelScores[0]}</span><span class="font-label font-bold text-xs uppercase opacity-80">${escapeHTML(p1)}</span></div>
       <div class="flex items-center px-3 text-on-surface-variant font-headline font-black text-lg">VS</div>
-      <div class="flex flex-col items-center px-5 py-3 rounded-lg transition-colors ${!p?'bg-secondary text-white shadow-md scale-105':'bg-surface-container-high text-on-surface opacity-70'}"><span class="font-headline font-black text-2xl">${duelScores[1]}</span><span class="font-label font-bold text-xs uppercase opacity-80">${p2}</span></div>
+      <div class="flex flex-col items-center px-5 py-3 rounded-lg transition-colors ${!p?'bg-secondary text-white shadow-md scale-105':'bg-surface-container-high text-on-surface opacity-70'}"><span class="font-headline font-black text-2xl">${duelScores[1]}</span><span class="font-label font-bold text-xs uppercase opacity-80">${escapeHTML(p2)}</span></div>
     </div>
     <div class="bg-surface-container-low rounded-lg p-5 space-y-4 border-2 transition-colors ${p?'border-primary-container':'border-secondary'}">
-      <p class="font-label text-xs font-bold uppercase tracking-widest ${p?'text-primary':'text-secondary'} opacity-90">${p?p1:p2}'s Turn</p>
-      <p class="font-body text-base font-semibold text-on-surface">${word.clue}</p>
+      <p class="font-label text-xs font-bold uppercase tracking-widest ${p?'text-primary':'text-secondary'} opacity-90">${escapeHTML(p?p1:p2)}'s Turn</p>
+      <p class="font-body text-base font-semibold text-on-surface">${escapeHTML(word.clue)}</p>
       <div class="flex justify-center gap-1.5 flex-wrap" id="ans-${wi}"></div>
       <div class="flex justify-center gap-2 flex-wrap" id="ltrs-${wi}"></div>
     </div>
@@ -1460,7 +1433,7 @@ function checkDuelAnswer(wi){
   const guessArr=currentGuess[wi]||[];
   if (guessArr.includes('') || guessArr.length!==word.length) return;
   const guess = guessArr.join('');
-  
+
   if(guess===word){
     duelScores[duelTurn%2]++;playSound('correct');
     showToast(`${duelTurn%2===0?(_duelP1Name||'P1'):(_duelP2Name||'P2')} scores!`);
@@ -1486,7 +1459,7 @@ function renderLeaderboard(){
     const top3=lb.slice(0,3);const order=[top3[1],top3[0],top3[2]];
     const medals=['#94a3b8','#fd8b00','#cd7f32'];const sizes=['w-20 h-20','w-28 h-28','w-20 h-20'];const yOff=['','translate-y-[-24px]',''];
     podium.innerHTML=order.map((e,pos)=>{if(!e)return`<div class="flex-1"></div>`;const rank=pos===0?2:pos===1?1:3;const isMe=e.name===(S.username||'Anonymous');
-      return`<div class="flex flex-col items-center flex-1 ${yOff[pos]}"><div class="relative mb-2">${rank===1?`<span class="material-symbols-outlined text-primary-container text-3xl absolute -top-8 left-1/2 -translate-x-1/2" style="font-variation-settings:'FILL' 1">emoji_events</span>`:''}<div class="${sizes[pos]} rounded-full bg-surface-container flex items-center justify-center text-4xl border-4" style="border-color:${medals[rank-1]}">${e.avatar||'🦁'}</div><div class="absolute -bottom-2 -right-1 w-7 h-7 rounded-full flex items-center justify-center border-2 border-surface text-xs font-headline font-black text-white" style="background:${medals[rank-1]}">${rank}</div></div><span class="font-headline font-bold text-sm text-center truncate w-full ${isMe?'text-primary':''}">${e.name}${isMe?' (you)':''}</span><span class="font-headline font-bold text-xs text-primary-container">${e.score}</span></div>`;
+      return`<div class="flex flex-col items-center flex-1 ${yOff[pos]}"><div class="relative mb-2">${rank===1?`<span class="material-symbols-outlined text-primary-container text-3xl absolute -top-8 left-1/2 -translate-x-1/2" style="font-variation-settings:'FILL' 1">emoji_events</span>`:''}<div class="${sizes[pos]} rounded-full bg-surface-container flex items-center justify-center text-4xl border-4" style="border-color:${medals[rank-1]}">${escapeHTML(e.avatar || '🦁')}</div><div class="absolute -bottom-2 -right-1 w-7 h-7 rounded-full flex items-center justify-center border-2 border-surface text-xs font-headline font-black text-white" style="background:${medals[rank-1]}">${rank}</div></div><span class="font-headline font-bold text-sm text-center truncate w-full ${isMe?'text-primary':''}">${escapeHTML(e.name)}${isMe?' (you)':''}</span><span class="font-headline font-bold text-xs text-primary-container">${e.score}</span></div>`;
     }).join('');
   }
   const list=document.getElementById('lb-list');
@@ -1494,7 +1467,7 @@ function renderLeaderboard(){
     const rest=lb.slice(3);
     if(!rest.length&&!lb.length){list.innerHTML='<div class="text-center py-8 text-on-surface-variant font-medium text-sm">No scores yet. Play some levels!</div>';return;}
     list.innerHTML=rest.map((e,i)=>{const rank=i+4;const isMe=e.name===(S.username||'Anonymous');
-      return`<div class="flex items-center justify-between p-4 rounded-lg ${isMe?'bg-primary-container/10 border-2 border-primary-container/20':'bg-surface-container-lowest'}"><div class="flex items-center gap-3"><span class="w-6 font-headline font-bold text-outline text-sm text-center">${rank}</span><span class="text-2xl">${e.avatar||'🦁'}</span><div><div class="font-headline font-bold text-sm ${isMe?'text-primary':''}">${e.name}${isMe?' (you)':''}</div><div class="text-xs text-on-surface-variant">${e.theme||''}</div></div></div><span class="font-headline font-black text-sm ${isMe?'text-primary':'text-on-surface-variant'}">${e.score}</span></div>`;
+      return`<div class="flex items-center justify-between p-4 rounded-lg ${isMe?'bg-primary-container/10 border-2 border-primary-container/20':'bg-surface-container-lowest'}"><div class="flex items-center gap-3"><span class="w-6 font-headline font-bold text-outline text-sm text-center">${rank}</span><span class="text-2xl">${escapeHTML(e.avatar || '🦁')}</span><div><div class="font-headline font-bold text-sm ${isMe?'text-primary':''}">${escapeHTML(e.name)}${isMe?' (you)':''}</div><div class="text-xs text-on-surface-variant">${escapeHTML(e.theme || '')}</div></div></div><span class="font-headline font-black text-sm ${isMe?'text-primary':'text-on-surface-variant'}">${e.score}</span></div>`;
     }).join('');
   }
   const myName=S.username||'Anonymous';const myIdx=lb.findIndex(e=>e.name===myName);const meEl=document.getElementById('lb-me');
@@ -1617,6 +1590,7 @@ function openEditModal(){
     const active=btn.dataset.av===S.avatar;btn.classList.toggle('border-primary-container',active);btn.classList.toggle('bg-primary-container/10',active);btn.classList.toggle('border-transparent',!active);
   });
 }
+
 function closeEditModal(){const m=document.getElementById('edit-modal');if(m){m.classList.add('hidden');m.style.display='none';}}
 function saveEdit(){const inp=document.getElementById('modal-name-inp');const name=inp?.value?.trim();if(!name){showToast('Please enter a name');return;}S.username=name;S.avatar=_modalAvatar;saveS();closeEditModal();renderProfile();const ha=document.getElementById('h-avatar');if(ha)ha.textContent=S.avatar;showToast('Profile saved!');}
 
@@ -1704,6 +1678,87 @@ function toggleSetting(key,el){
     document.documentElement.classList.toggle('dark',newVal);
     if(newVal&&S.activeTheme&&S.activeTheme!=='default'){applyTheme('default');showToast('Theme reset for dark mode');}
   }
+}
+function startAnim(type){
+  if(_animFrame) cancelAnimationFrame(_animFrame);
+  if(!ctx || !type) { if(ctx) ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+  
+  _particles=[];
+  if(type==='snow') for(let i=0;i<80;i++) _particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*3+1,s:Math.random()*1+0.5});
+  if(type==='sparkle') for(let i=0;i<60;i++) _particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,l:Math.random()*100,m:100});
+  if(type==='leaves') for(let i=0;i<30;i++) _particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*360,s:Math.random()*1+0.5});
+  if(type==='city') for(let i=0;i<50;i++) _particles.push({x:Math.random()*canvas.width,y:canvas.height*0.6+Math.random()*canvas.height*0.4,b:Math.random()*100});
+  
+  let time = 0;
+  function loop() {
+    time += 0.02;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    
+    if(type==='ocean'){
+        let g=ctx.createLinearGradient(0,0,0,canvas.height); g.addColorStop(0,'#0284c7'); g.addColorStop(1,'#082f49');
+        ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+        for(let i=1;i<=3;i++){
+            ctx.beginPath(); ctx.moveTo(0,canvas.height);
+            // Draw waves using a larger step size (20px) to drastically reduce lineTo operations
+            for(let x=0;x<=canvas.width+20;x+=20) ctx.lineTo(x, Math.sin(x*0.005+time*i)*30*i+(canvas.height*0.5));
+            ctx.lineTo(canvas.width,canvas.height); ctx.fillStyle=`rgba(255,255,255,${0.05*i})`; ctx.fill();
+        }
+    }
+    else if(type==='sunset'){
+        let g=ctx.createRadialGradient(canvas.width/2,canvas.height,canvas.height*0.1,canvas.width/2,canvas.height,canvas.height);
+        g.addColorStop(0,'rgba(253,164,175,0.8)'); g.addColorStop(1,'rgba(225,29,72,0.1)');
+        ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
+    else if(type==='desert'){
+        let g=ctx.createLinearGradient(0,canvas.height*0.6,0,canvas.height);
+        g.addColorStop(0,'rgba(251,191,36,0)'); g.addColorStop(0.5,`rgba(251,191,36,${0.1+Math.sin(time)*0.05})`); g.addColorStop(1,'rgba(217,119,6,0.3)');
+        ctx.fillStyle=g; ctx.fillRect(0,canvas.height*0.6,canvas.width,canvas.height);
+    }
+    else if(type==='sparkle'){
+        // Hoisted context state changes outside loop to reduce overhead
+        ctx.shadowBlur=10; ctx.shadowColor='#a78bfa';
+        _particles.forEach(p=>{
+            p.l++; if(p.l>p.m){p.l=0;p.x=Math.random()*canvas.width;p.y=Math.random()*canvas.height;}
+            let o=p.l/p.m; o=o<0.5?o*2:(1-o)*2;
+            ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fillStyle=`rgba(167,139,250,${o})`; ctx.fill();
+        });
+        ctx.shadowBlur=0;
+    }
+    else if(type==='leaves'){
+        // Hoisted context state changes outside loop to reduce overhead
+        ctx.fillStyle='rgba(21,128,61,0.6)';
+        _particles.forEach(p=>{
+            p.y+=p.s; p.x+=Math.sin(time+p.r)*1; p.r+=1;
+            if(p.y>canvas.height){p.y=-20; p.x=Math.random()*canvas.width;}
+            ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r*Math.PI/180);
+            ctx.beginPath(); ctx.ellipse(0,0,8,4,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+        });
+    }
+    else if(type==='city'){
+        // Hoisted context state changes outside loop to reduce overhead
+        ctx.shadowBlur=8; ctx.shadowColor='#facc15';
+        _particles.forEach(p=>{
+            p.b+=2; let f=Math.sin(p.b*0.05)*0.5+0.5;
+            ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fillStyle=`rgba(250,204,21,${0.2*f})`; ctx.fill();
+        });
+        ctx.shadowBlur=0;
+    }
+    else if(type==='snow'){
+        // Hoisted context state changes outside loop to reduce overhead
+        ctx.fillStyle='rgba(255,255,255,0.8)';
+        ctx.beginPath();
+        // Batched path operations across particles
+        _particles.forEach(p=>{
+            p.y+=p.s; p.x+=Math.sin(time)*0.5;
+            if(p.y>canvas.height){p.y=-10; p.x=Math.random()*canvas.width;}
+            ctx.moveTo(p.x+p.r, p.y);
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        });
+        ctx.fill();
+    }
+    
+    _animFrame=requestAnimationFrame(loop);
+  }
   saveS();
 }
 
@@ -1726,6 +1781,7 @@ function init(){
 }
 
 init();
+
 </script>
 </body>
 </html>
